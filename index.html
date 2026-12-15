@@ -7,16 +7,12 @@
   <style>
     html, body, #gameContainer {
       width: 100%; height: 100%; margin: 0; padding: 0;
-      overflow: hidden; background: #141418; color: #fff;
-      font-family: system-ui, sans-serif;
+      overflow: hidden; background: #000;
     }
-    #hud {
-      position: fixed; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; background: #141418; z-index: 10;
+    #err {
+      position: fixed; bottom: 12px; left: 12px; right: 12px;
+      color: #ff6b6b; font: 600 14px system-ui, sans-serif; z-index: 99;
     }
-    #barWrap { width: 260px; height: 10px; background: #2a2a34; border-radius: 99px; overflow: hidden; margin-top: 12px; }
-    #bar { width: 0%; height: 100%; background: #E89015; transition: width 0.2s; }
-    #msg { margin-top: 10px; font-size: 0.9rem; color: #ffb347; text-align: center; max-width: 85%; }
   </style>
   <script>
     try { window.localStorage.getItem("test"); } catch (e) {
@@ -26,27 +22,14 @@
       });
     }
   </script>
-  <script src="UnityLoader.js" onerror="document.getElementById('msg').textContent='Error: UnityLoader.js not found'"></script>
+  <script src="UnityLoader.js" onerror="document.getElementById('err').textContent='Missing UnityLoader.js'"></script>
 </head>
 <body>
-  <div id="hud">
-    <div>Loading House of Hazards...</div>
-    <div id="barWrap"><div id="bar"></div></div>
-    <div id="msg">0%</div>
-  </div>
   <div id="gameContainer"></div>
+  <div id="err"></div>
   <script>
     if (typeof UnityLoader !== "undefined") {
-      UnityLoader.instantiate("gameContainer", "Build/HouseOfHazardsPoki.json", {
-        onProgress: function(instance, progress) {
-          const pct = Math.round(progress * 100);
-          document.getElementById("bar").style.width = pct + "%";
-          document.getElementById("msg").textContent = pct + "%";
-          if (progress >= 1) {
-            setTimeout(() => { document.getElementById("hud").style.display = "none"; }, 500);
-          }
-        }
-      });
+      UnityLoader.instantiate("gameContainer", "Build/HouseOfHazardsPoki.json");
     }
   </script>
 </body>
